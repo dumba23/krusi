@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Croissant Hug</title>
+
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: sans-serif;
+      }
+
+      /* Garden */
+      .garden {
+        width: 100vw;
+        height: 100vh;
+        background: linear-gradient(to top, #3cb371 45%, #87ceeb 45%);
+        position: relative;
+      }
+
+      /* Sun */
+      .sun {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        background: yellow;
+        border-radius: 50%;
+        top: 40px;
+        right: 40px;
+        box-shadow: 0 0 30px yellow;
+      }
+
+      /* CROISSANT */
+      .runner {
+        position: absolute;
+        bottom: 100px;
+        left: -200px;
+        transition: left 3s linear, bottom 0.8s ease, transform 0.8s ease;
+      }
+
+      .runner.run {
+        left: 40%;
+      }
+
+      .runner.stop .foot {
+        animation: none;
+      }
+
+      .croissant {
+        position: relative;
+        width: 160px;
+        height: 90px;
+      }
+
+      .side-left,
+      .side-right,
+      .middle {
+        position: absolute;
+        background: #e0a65c;
+        border-radius: 100px;
+      }
+
+      .side-left {
+        width: 90px;
+        height: 60px;
+        left: 0;
+        top: 30px;
+        transform: rotate(-25deg);
+      }
+
+      .side-right {
+        width: 90px;
+        height: 60px;
+        right: 0;
+        top: 30px;
+        transform: rotate(25deg);
+      }
+
+      .middle {
+        width: 110px;
+        height: 75px;
+        left: 50%;
+        transform: translateX(-50%);
+        top: 10px;
+        background: #f0bb75;
+        z-index: 2;
+      }
+
+      .croissant .eyes {
+        position: absolute;
+        top: 35px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 18px;
+        z-index: 3;
+      }
+
+      .croissant .eye {
+        width: 6px;
+        height: 6px;
+        background: black;
+        border-radius: 50%;
+      }
+
+      .croissant .smile {
+        position: absolute;
+        top: 48px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 20px;
+        height: 10px;
+        border-bottom: 2px solid black;
+        border-radius: 0 0 20px 20px;
+        z-index: 3;
+      }
+
+      /* FEET */
+      .feet {
+        position: absolute;
+        bottom: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 20px;
+      }
+
+      .foot {
+        width: 22px;
+        height: 16px;
+        background: #5a3b22;
+        border-radius: 50%;
+        animation: runFeet 0.3s infinite alternate;
+      }
+
+      .foot:nth-child(2) {
+        animation-delay: 0.15s;
+      }
+
+      @keyframes runFeet {
+        from {
+          transform: translateY(0);
+        }
+        to {
+          transform: translateY(-6px);
+        }
+      }
+
+      /* GIRL */
+      .girl {
+        position: absolute;
+        bottom: 100px;
+        right: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: transform 0.9s ease;
+      }
+
+      /* Speech bubble */
+      .bubble {
+        position: absolute;
+        bottom: 170px;
+        background: white;
+        padding: 8px 12px;
+        border-radius: 15px;
+        font-size: 14px;
+        font-weight: bold;
+        opacity: 0;
+        transform: scale(0.5);
+        transition: 0.4s;
+      }
+
+      .bubble.show {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      /* Hair */
+      .hair {
+        width: 70px;
+        height: 60px;
+        background: #3b2a1a;
+        border-radius: 50%;
+        position: relative;
+      }
+
+      .hair::before,
+      .hair::after {
+        content: "";
+        position: absolute;
+        width: 45px;
+        height: 45px;
+        background: #3b2a1a;
+        border-radius: 50%;
+        top: 20px;
+      }
+
+      .hair::before {
+        left: -20px;
+      }
+      .hair::after {
+        right: -20px;
+      }
+
+      .face {
+        width: 50px;
+        height: 50px;
+        background: #f2c9a0;
+        border-radius: 50%;
+        margin-top: -15px;
+        position: relative;
+        z-index: 6;
+      }
+
+      .face .eye {
+        position: absolute;
+        top: 18px;
+        width: 5px;
+        height: 5px;
+        background: black;
+        border-radius: 50%;
+      }
+
+      .face .left {
+        left: 12px;
+      }
+      .face .right {
+        right: 12px;
+      }
+
+      .face .smile {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 18px;
+        height: 8px;
+        border-bottom: 2px solid black;
+        border-radius: 0 0 20px 20px;
+      }
+
+      .body {
+        width: 35px;
+        height: 80px;
+        background: #ff69b4;
+        border-radius: 10px;
+      }
+
+      .arms {
+        position: absolute;
+        top: 78px;
+        left: 50%;
+        width: 74px;
+        height: 64px;
+        transform: translateX(-50%);
+        transition: 0.8s;
+        z-index: 4;
+      }
+
+      .arm {
+        position: absolute;
+        top: 0;
+        width: 12px;
+        height: 60px;
+        background: #f2c9a0;
+        border-radius: 10px;
+        transition: transform 0.8s ease;
+        transform-origin: top center;
+      }
+
+      .arm:first-child {
+        left: 6px;
+        transform: rotate(26deg);
+      }
+
+      .arm:last-child {
+        right: 6px;
+        transform: rotate(-26deg);
+      }
+
+      .girl.hug .arms {
+        width: 64px;
+      }
+
+      .runner.hold {
+        left: 50% !important;
+        bottom: 48px !important;
+        transform: translateX(-50%) scale(0.9);
+        transition: left 0.8s ease, bottom 0.8s ease, transform 0.8s ease;
+        z-index: 3;
+      }
+
+      .girl.raise .arm:first-child {
+        transform: rotate(154deg);
+      }
+
+      .girl.raise .arm:last-child {
+        transform: rotate(-154deg);
+      }
+
+      .runner.lifted {
+        bottom: 170px !important;
+      }
+
+      .girl.raise .face .smile {
+        width: 24px;
+        height: 12px;
+        border-bottom-width: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="garden">
+      <div class="sun"></div>
+
+      <!-- CROISSANT -->
+      <div class="runner" id="runner">
+        <div class="croissant">
+          <div class="side-left"></div>
+          <div class="side-right"></div>
+          <div class="middle"></div>
+
+          <div class="eyes">
+            <div class="eye"></div>
+            <div class="eye"></div>
+          </div>
+          <div class="smile"></div>
+
+          <div class="feet">
+            <div class="foot"></div>
+            <div class="foot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GIRL -->
+      <div class="girl" id="girl">
+        <div class="bubble" id="bubble">კრუსიიიიი</div>
+        <div class="hair"></div>
+        <div class="face">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="smile"></div>
+        </div>
+        <div class="body"></div>
+        <div class="arms">
+          <div class="arm"></div>
+          <div class="arm"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const runner = document.getElementById("runner");
+      const girl = document.getElementById("girl");
+      const bubble = document.getElementById("bubble");
+
+      setTimeout(() => {
+        runner.classList.add("run");
+      }, 500);
+
+      /* Girl shouts */
+      setTimeout(() => {
+        bubble.classList.add("show");
+      }, 2500);
+
+      /* Stop + Hug */
+      setTimeout(() => {
+        runner.classList.add("stop");
+        girl.classList.add("hug");
+        runner.style.left = "48%";
+        bubble.classList.remove("show");
+      }, 4000);
+
+      /* Girl takes croissant in hands */
+      setTimeout(() => {
+        girl.appendChild(runner);
+        runner.classList.add("hold");
+      }, 4400);
+
+      /* Raise only croissant by girl's hands */
+      setTimeout(() => {
+        girl.classList.add("raise");
+        runner.classList.add("lifted");
+      }, 4800);
+    </script>
+  </body>
+</html>
